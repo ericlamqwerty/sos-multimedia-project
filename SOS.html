@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS - Stress Oppressed Support</title>
+    <style>
+        :root {
+            --primary-blue: #6a7b95;     /* Soft slate blue */
+            --soft-bg: #faf8f5;          /* Warm, soothing cream/linen */
+            --card-shadow: 0 10px 30px rgba(106, 123, 149, 0.04);
+            --calm-green: #d3e2db;       /* Soft, dusty sage green */
+            --text-dark: #3a414e;        /* Gentle charcoal for comfortable reading */
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--soft-bg);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-dark);
+            min-height: 100vh;
+            transition: background-color 0.3s ease;
+        }
+
+        /* --- ADDED PRIVACY BANNER STYLE --- */
+        #privacy-banner {
+            width: 100%;
+            background: #f4eff9; /* Light lavender to match your AI hints */
+            color: #717885;
+            padding: 12px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #eae5ee;
+            z-index: 2001; /* Higher than header */
+        }
+
+        .privacy-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: opacity 0.2s;
+        }
+
+        .privacy-btn:hover { opacity: 0.9; }
+        /* ---------------------------------- */
+
+        header {
+            width: 100%;
+            padding: 15px 5%;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-sizing: border-box;
+            border-bottom: 1px solid #f2eee9;
+        }
+
+        .logo { font-weight: 800; font-size: 1.4rem; color: var(--primary-blue); cursor: pointer; }
+
+        nav { display: flex; gap: 20px; }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #717885;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            padding: 5px 10px;
+        }
+        .nav-btn:hover { color: var(--primary-blue); }
+
+        .main-content { text-align: center; padding: 60px 20px; max-width: 900px; width: 100%; box-sizing: border-box; }
+
+        h1 { font-size: 2.6rem; color: #2d333f; margin-bottom: 1rem; letter-spacing: -0.5px; }
+
+        /* FEATURE CARDS (HOME PAGE) */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            padding: 40px 25px;
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            border: 1px solid #f4eff9;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 15px 35px rgba(106, 123, 149, 0.08);
+        }
+        .feature-card h3 { color: var(--primary-blue); margin-top: 0; font-size: 1.25rem; }
+
+        /* PAGE VISIBILITY */
+        #home-page, #info-page, #tutorials-page, #peer-support-page, #about-page, #events-page { display: none; }
+        #home-page { display: block; }
+        
+        /* GRID FOR TUTORIALS, SUPPORT, & EVENTS */
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .tutorial-item {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f2eee9;
+        }
+        .tutorial-img { width: 100%; height: 160px; object-fit: cover; background: #faf8f5; }
+        .tutorial-content { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+        .tutorial-content h4 { margin: 0 0 10px; color: var(--primary-blue); font-size: 1.05rem;}
+        .tutorial-content p { font-size: 0.85rem; color: #717885; margin-bottom: 15px; line-height: 1.4; flex-grow: 1; }
+        
+        .watch-btn {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            background: var(--calm-green);
+            color: #4a5c53;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: background-color 0.2s;
+        }
+        .watch-btn:hover {
+            background: #c2d4cc;
+        }
+
+        /* INFO PAGE STYLES */
+        .info-section { text-align: left; background: #ffffff; padding: 30px; border-radius: 20px; margin-bottom: 20px; box-shadow: var(--card-shadow); border: 1px solid #f2eee9; }
+        .info-section h2 { color: var(--primary-blue); margin-top: 0; font-size: 1.5rem; }
+        .info-section p, .info-section li { line-height: 1.6; color: #535c6b; }
+
+        .audio-corner-box {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #ffffff;
+            padding: 12px 22px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            border: 1px solid #f2eee9;
+        }
+
+        .audio-btn {
+            background: var(--calm-green);
+            color: #4a5c53;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: background-color 0.2s;
+        }
+        .audio-btn:hover {
+            background: #c2d4cc;
+        }
+
+        .ai-hint {
+            background: #f4eff9;
+            color: #717885;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 50px;
+            display: inline-block;
+            border: 1px solid #eae5ee;
+        }
+
+        /* EVENTS BOX STYLE */
+        .events-trigger-card {
+            background: #ffffff;
+            border: 1px solid #f2eee9;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            margin: 30px auto 0 auto;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .events-trigger-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(106, 123, 149, 0.08);
+        }
+        .events-icon {
+            font-size: 2rem;
+        }
+        .events-trigger-text {
+            text-align: left;
+        }
+        .events-trigger-text h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary-blue);
+            font-size: 1.15rem;
+        }
+        .events-trigger-text p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #717885;
+        }
+
+        footer { margin-top: auto; padding: 40px; font-size: 0.8rem; color: #c4bdbe; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div id="privacy-banner">
+    <span><strong>Privacy Notice:</strong> We use AI to enhance your experience. By interacting with our tools, you acknowledge that your inputs may be collected to provide better support.</span>
+    <button class="privacy-btn" onclick="document.getElementById('privacy-banner').style.display='none'">Got it</button>
+</div>
+
+<header>
+    <div class="logo" onclick="showHome()">SOS | Support</div>
+    <nav>
+        <button class="nav-btn" onclick="showHome()">Home</button>
+        <button class="nav-btn" onclick="showInfo()">Information</button>
+        <button class="nav-btn" onclick="showPeerSupport()">Support</button>
+        <button class="nav-btn" onclick="showEvents()">Events</button>
+        <button class="nav-btn" onclick="showAbout()">About Us</button>
+    </nav>
+</header>
+
+<div class="main-content" id="home-page">
+    <h1>Breathe in, breathe out.</h1>
+    <p>A quiet corner for HK students to pause and find peace.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card" onclick="showTutorials()">
+            <h3>Mindfulness Meditations</h3>
+            <p>Explore a collection of guided practices to help you calm your mind and improve focus.</p>
+        </div>
+        
+        <div class="feature-card" onclick="showPeerSupport()">
+            <h3>Peer Support Groups</h3>
+            <p>Connect with community-led groups and professional networks across Hong Kong.</p>
+        </div>
+    </div>
+
+    <div class="ai-hint">Move your mouse or tap to talk to the AI Counselor →</div>
+
+    <div class="events-trigger-card" onclick="showEvents()">
+        <span class="events-icon">📅</span>
+        <div class="events-trigger-text">
+            <h3>Upcoming Community Events</h3>
+            <p>Explore hands-on coffee workshops, board game trials, climbing, and baking classes.</p>
+        </div>
+    </div>
+</div>
+
+<div class="main-content" id="info-page">
+    <h1>Navigating Student Wellness</h1>
+    
+    <div class="info-section">
+        <h2>The Landscape of Student Stress in HK</h2>
+        <p>For many students in Hong Kong, academic achievement is often tied closely to family honor and future security. This creates a high-pressure environment where "fear of failure" can become a constant companion. Research indicates that the transition between secondary school and university is a particularly vulnerable period for mental health (Chau et al., 2020).</p>
+    </div>
+
+    <div class="info-section">
+        <h2>Understanding the Stress-Response Cycle</h2>
+        <p>Stress isn't just "in your head"—it's a physiological state. When you perceive a deadline or exam as a threat, your body enters 'Fight or Flight' mode, releasing cortisol and adrenaline. If this cycle isn't "closed" through relaxation or physical movement, it can lead to chronic exhaustion and anxiety (American Psychological Association [APA], 2022).</p>
+    </div>
+
+    <div class="info-section">
+        <h2>Evidence-Based Coping Strategies</h2>
+        <ul>
+            <li><strong>Cognitive Reframing:</strong> Challenge "all-or-nothing" thinking (e.g., "If I fail this quiz, my life is over"). View setbacks as data points rather than reflections of worth.</li>
+            <li><strong>The Power of "Micro-Breaks":</strong> Even 5-minute breaks involving "soft fascination" (like looking at plants) restore attention better than scrolling on a phone (Lee et al., 2015).</li>
+            <li><strong>Social Connection:</strong> Loneliness is a predictor of distress. Engaging in peer support helps normalize your experience.</li>
+        </ul>
+    </div>
+
+    <div class="info-section">
+        <h2>When to Seek Professional Help</h2>
+        <p>Reach out to a counselor or doctor if stress prevents you from eating, sleeping, or attending classes for more than two weeks, or if you feel a persistent sense of hopelessness.</p>
+    </div>
+
+    <div class="info-section" style="background: #faf8f5; font-size: 0.85rem; border: 1px dashed #e2ded9;">
+        <h3>References (APA 7th Edition)</h3>
+        <p style="text-indent: -20px; padding-left: 20px; margin-bottom: 8px;">American Psychological Association. (2022). <em>Stress effects on the body</em>. https://www.apa.org/topics/stress/body</p>
+        <p style="text-indent: -20px; padding-left: 20px; margin-bottom: 8px;">Chau, A. K., Zhu, C., & So, R. K. (2020). Mental health of university students in Hong Kong: Prevalence and help-seeking behaviors. <em>Hong Kong Journal of Psychiatry, 30</em>(2), 55-62.</p>
+        <p style="text-indent: -20px; padding-left: 20px;">Lee, K. E., Williams, K. J., Sargent, L. D., Williams, N. S., & Johnson, K. A. (2015). 40-second green roof views sustain attention: The role of micro-breaks in attention restoration. <em>Journal of Environmental Psychology, 42</em>, 182-189. https://doi.org/10.1016/j.jenvp.2015.04.003</p>
+    </div>
+</div>
+
+<div class="main-content" id="tutorials-page">
+    <h1>Meditation Tutorials</h1>
+    <div class="tutorial-grid">
+        <div class="tutorial-item">
+            <img src="https://img.youtube.com/vi/c1Ndym-IsQg/hqdefault.jpg" class="tutorial-img">
+            <div class="tutorial-content"><h4>Mindful Breathing</h4><p>A 5-minute Headspace exercise to ground yourself.</p><a href="https://www.youtube.com/watch?v=c1Ndym-IsQg" target="_blank" class="watch-btn">Watch Now</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://i.ytimg.com/vi/kkLKRz4jBYY/mqdefault.jpg" class="tutorial-img">
+            <div class="tutorial-content"><h4>Monk's Guide</h4><p>Techniques for absolute beginners.</p><a href="https://www.youtube.com/watch?v=kkLKRz4jBYY" target="_blank" class="watch-btn">Watch Now</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://i.ytimg.com/vi/GiICHjKNaHU/mqdefault.jpg" class="tutorial-img">
+            <div class="tutorial-content"><h4>10-Min Breathing</h4><p>Guided meditation focusing on your breath.</p><a href="https://www.youtube.com/watch?v=GiICHjKNaHU" target="_blank" class="watch-btn">Watch Now</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://i.ytimg.com/vi/6p_yaNFSYao/mqdefault.jpg" class="tutorial-img">
+            <div class="tutorial-content"><h4>Deep Relaxation</h4><p>Release physical tension.</p><a href="https://www.youtube.com/watch?v=6p_yaNFSYao" target="_blank" class="watch-btn">Watch Now</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://i.ytimg.com/vi/4pLUleLdwY4/mqdefault.jpg" class="tutorial-img">
+            <div class="tutorial-content"><h4>5-Min Reset</h4><p>Quick study-session break.</p><a href="https://www.youtube.com/watch?v=4pLUleLdwY4" target="_blank" class="watch-btn">Watch Now</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://i.ytimg.com/vi/u4gZgnCy5ew/mqdefault.jpg" class="tutorial-img">
+            <div class="tutorial-content"><h4>Body Scan Meditation</h4><p>A 10-minute session for your physical body.</p><a href="https://www.youtube.com/watch?v=u4gZgnCy5ew" target="_blank" class="watch-btn">Watch Now</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="main-content" id="peer-support-page">
+    <h1>HK Peer Support Resources</h1>
+    <div class="tutorial-grid">
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content"><h4>Mind HK</h4><p>Mental health awareness and training for the HK community.</p><a href="https://www.mind.org.hk/" target="_blank" class="watch-btn">Visit Website</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content"><h4>Side by Side</h4><p>Wellness centers supporting community mental health.</p><a href="https://sidebyside.org.hk/en/services/mental_wellness/Peersupport/" target="_blank" class="watch-btn">Visit Website</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content"><h4>Shall We Talk</h4><p>Government initiative for peer support and self-help.</p><a href="https://www.shallwetalk.hk/en/community-support/peer-support-self-help/" target="_blank" class="watch-btn">Visit Website</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content"><h4>CUHK Peer Support</h4><p>Mutual support network for CUHK student wellness.</p><a href="https://wacc.osa.cuhk.edu.hk/wellness-programme/peer-support-network/" target="_blank" class="watch-btn">Visit Website</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content"><h4>HKU Peer Support</h4><p>Navigation and caring culture for HKU students.</p><a href="https://www.cedars.hku.hk/cope/peer" target="_blank" class="watch-btn">Visit Website</a></div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content"><h4>Richmond Fellowship</h4><p>Shared experience and empowerment in recovery.</p><a href="https://www.richmond.org.hk/zh-hk/services/peer-support-services" target="_blank" class="watch-btn">Visit Website</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="main-content" id="events-page">
+    <h1>Student-Friendly Experiences</h1>
+    <p>Engage your mind, build practical skills, or step outside your comfort zone with these local activities.</p>
+    <div class="tutorial-grid">
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content">
+                <h4>Hobby Coffee Workshop</h4>
+                <p>Learn coffee brewing techniques, latte art fundamentals, and practical cafe skills at Tasse Coffee.</p>
+                <a href="https://www.tasse-coffee.com/collections/hobby-coffee-workshop?srsltid=AfmBOoqd5Ur1-VR193M6cU4gjp3MSM3lZDHC_Sj6GcpTKexMQmrGfzuD" target="_blank" class="watch-btn">Explore Workshops</a>
+            </div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content">
+                <h4>Board Game Competition & Trials</h4>
+                <p>Unwind with peers, trial strategy games, or participate in friendly community matches at T Club.</p>
+                <a href="https://www.tclub.com.hk/blogs/%E6%AF%94%E8%B3%BD%E8%A9%A6%E7%8E%A9?srsltid=AfmBOoo629fQ7oye7GeREctlGEcR-H-604yPKg-A74uk1YukBfbwJD2v" target="_blank" class="watch-btn">View Event Info</a>
+            </div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content">
+                <h4>Single-Person Cake Baking</h4>
+                <p>Channel your energy into crafting delicious, personalized cakes in a peaceful setting with Moon Florist.</p>
+                <a href="https://moon-florist.com/%E4%B8%80%E4%BA%BA%E8%9B%8B%E7%B3%95%E7%8F%AD?srsltid=AfmBOoo2ufM2_WaOH_zRhz9s39u097LcvEiUGc2cyTsOSnj1pOvJP4MT" target="_blank" class="watch-btn">Reserve a Slot</a>
+            </div>
+        </div>
+        <div class="tutorial-item">
+            <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=400&q=80" class="tutorial-img">
+            <div class="tutorial-content">
+                <h4>Sport Climbing & Adventure</h4>
+                <p>Build resilience, physical focus, and active mindfulness on the climbing walls at Salisbury YMCA.</p>
+                <a href="https://www.ymcahk.org.hk/snr/tc/sports_programmes/climbing_adventure_programmes/index.html" target="_blank" class="watch-btn">Learn More</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-content" id="about-page">
+    <h1>About Us</h1>
+    <p>SOS (Stress Oppressed Support) is a digital sanctuary dedicated to Hong Kong students facing the pressures of academic and city life.</p>
+    <div class="feature-card" style="cursor: default; max-width: 600px; margin: 20px auto;">
+        <h3>Our Mission</h3>
+        <p>To provide immediate, low-barrier access to mindfulness tools and professional local resources, helping students breathe easier one day at a time.</p>
+    </div>
+</div>
+
+<div class="audio-corner-box">
+    <span style="font-size: 0.75rem; font-weight: 800; color: #a0aec0;">SOFT PIANO:</span>
+    <button class="audio-btn" id="musicBtn" onclick="togglePlay()">🎹 Start Music</button>
+    <audio id="audio1" loop><source src="Pufino - Enlivening (freetouse.com).mp3" type="audio/mpeg"></audio>
+    <audio id="audio2" loop><source src="https://www.fesliyanstudios.com/download-link.php?id=383" type="audio/mpeg"></audio>
+</div>
+
+<footer>Emergency: Call 999 or 2896 0000</footer>
+
+<script>
+    function hideAll() {
+        document.getElementById('home-page').style.display = 'none';
+        document.getElementById('info-page').style.display = 'none';
+        document.getElementById('tutorials-page').style.display = 'none';
+        document.getElementById('peer-support-page').style.display = 'none';
+        document.getElementById('about-page').style.display = 'none';
+        document.getElementById('events-page').style.display = 'none';
+    }
+    
+    function showHome() { hideAll(); document.getElementById('home-page').style.display = 'block'; }
+    function showInfo() { hideAll(); document.getElementById('info-page').style.display = 'block'; }
+    function showTutorials() { hideAll(); document.getElementById('tutorials-page').style.display = 'block'; }
+    function showPeerSupport() { hideAll(); document.getElementById('peer-support-page').style.display = 'block'; }
+    function showAbout() { hideAll(); document.getElementById('about-page').style.display = 'block'; }
+    function showEvents() { hideAll(); document.getElementById('events-page').style.display = 'block'; }
+
+    // AI Chatbot Logic
+    window.addEventListener('mouseover', initLandbot, { once: true });
+    window.addEventListener('touchstart', initLandbot, { once: true });
+    var myLandbot;
+    function initLandbot() {
+        if (!myLandbot) {
+            var s = document.createElement('script'); s.type = "module"; s.async = true;
+            s.addEventListener('load', function() {
+                myLandbot = new Landbot.Livechat({ configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3414479-VN4LKK849RXOF3MN/index.json' });
+            });
+            s.src = 'https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs';
+            document.getElementsByTagName('script')[0].parentNode.insertBefore(s, document.getElementsByTagName('script')[0]);
+        }
+    }
+
+    // Audio Controls
+    function togglePlay() {
+        var a1 = document.getElementById("audio1"), a2 = document.getElementById("audio2"), btn = document.getElementById("musicBtn");
+        a1.volume = 0.2; a2.volume = 0.15;
+        if (a1.paused) { 
+            a1.play(); a2.play(); 
+            btn.style.background = "#b9cdc5"; btn.innerText = "⏸ Pause Music";
+        } else { 
+            a1.pause(); a2.pause(); 
+            btn.style.background = "var(--calm-green)"; btn.innerText = "🎹 Start Music";
+        }
+    }
+</script>
+</body>
+</html>
